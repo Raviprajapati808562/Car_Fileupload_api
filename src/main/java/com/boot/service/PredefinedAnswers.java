@@ -357,7 +357,244 @@ public class PredefinedAnswers {
                     - Incorrect beneficiary details.
                     - Amount mismatch.
                     - Return or reversal not received.
-                    """
+                    """,
+
+            "bbps", """
+        BBPS - BHARAT BILL PAYMENT SYSTEM
+
+        1. INTRODUCTION
+
+        BBPS stands for Bharat Bill Payment System.
+
+        It is an integrated and interoperable bill payment platform
+        in India, operated by NPCI Bharat BillPay Limited (NBBL).
+
+        BBPS enables customers to pay different types of bills
+        through multiple digital and physical payment channels.
+
+        It is also known as Bharat Connect.
+
+        2. IMPORTANT PARTICIPANTS IN BBPS
+
+        1. NPCI:
+           National Payments Corporation of India.
+
+        2. NBBL:
+           NPCI Bharat BillPay Limited operates the BBPS ecosystem.
+
+        3. Biller:
+           An organization that generates bills and collects payments.
+           Examples include electricity and water companies.
+
+        4. Customer:
+           A person who makes bill payments.
+
+        5. Customer Operating Unit (COU):
+           A participant that provides customer-facing bill payment services.
+
+        6. Biller Operating Unit (BOU):
+           A participant that connects billers with the BBPS ecosystem.
+
+        7. Agent Institution:
+           Provides bill payment services through agents or channels.
+
+        3. TYPES OF BBPS BILL PAYMENTS
+
+        1. Electricity Bill Payment.
+        2. Water Bill Payment.
+        3. Gas Bill Payment.
+        4. Mobile Postpaid Bill Payment.
+        5. DTH Recharge.
+        6. Broadband Bill Payment.
+        7. FASTag Recharge.
+        8. Loan Repayment.
+        9. Insurance Premium Payment.
+        10. Education Fee Payment.
+
+        4. HOW BBPS WORKS
+
+        Consider an example:
+
+        Ravi wants to pay his electricity bill of Rs. 2,500.
+
+        Step 1: Ravi opens his bank's mobile application.
+
+        Step 2: He selects the BBPS bill payment option.
+
+        Step 3: He selects the electricity biller.
+
+        Step 4: He enters his consumer number.
+
+        Step 5: The bill details are fetched from the biller.
+
+        Step 6: Ravi verifies the bill amount.
+
+        Step 7: Ravi selects a payment method and authorizes payment.
+
+        Step 8: The payment request is processed through BBPS.
+
+        Step 9: The payment confirmation is communicated
+                to the participating systems.
+
+        Step 10: Ravi receives a payment confirmation or receipt.
+
+        5. BBPS PAYMENT MODES
+
+        BBPS supports different payment modes, including:
+
+        1. UPI.
+        2. Debit Card.
+        3. Credit Card.
+        4. Net Banking.
+        5. Cash through supported physical channels.
+        6. Other supported digital payment methods.
+
+        6. IMPORTANT BBPS TERMINOLOGIES
+
+        1. Biller:
+           Organization that collects bill payments.
+
+        2. Customer Reference Number:
+           Identifier used to fetch or identify customer bills.
+
+        3. Transaction ID:
+           Unique identifier associated with a payment transaction.
+
+        4. Biller ID:
+           Identifier used to identify the biller.
+
+        5. BBPOU:
+           Bharat Bill Payment Operating Unit.
+
+        6. Payment Confirmation:
+           Confirmation of payment processing.
+
+        7. BBPS TRANSACTION STATUS
+
+        Common transaction states include:
+
+        SUCCESS:
+        Payment completed successfully.
+
+        FAILED:
+        Payment was unsuccessful.
+
+        PENDING:
+        Final transaction status is not yet confirmed.
+
+        REVERSED:
+        A reversal has been processed for the transaction.
+
+        The exact status codes depend on the participating system.
+
+        8. BBPS RECONCILIATION
+
+        BBPS reconciliation is the process of matching payment
+        transactions between the bank's internal system and
+        applicable BBPS transaction and settlement records.
+
+        Reconciliation steps:
+
+        1. Receive BBPS transaction and settlement files.
+        2. Fetch files through configured SFTP channels.
+        3. Validate file format and business date.
+        4. Read transaction records.
+        5. Load records into staging database tables.
+        6. Match transactions using applicable transaction IDs,
+           reference numbers, amount and transaction date.
+        7. Compare transaction statuses.
+        8. Identify matched and unmatched transactions.
+        9. Verify settlement records.
+        10. Generate reconciliation reports.
+        11. Investigate and resolve exceptions.
+
+        9. COMMON BBPS RECONCILIATION EXCEPTIONS
+
+        1. BANK_ONLY:
+           Transaction exists in bank data but not in BBPS data.
+
+        2. BBPS_ONLY:
+           Transaction exists in BBPS data but not in bank data.
+
+        3. AMOUNT_MISMATCH:
+           Transaction amount differs between records.
+
+        4. STATUS_MISMATCH:
+           Bank and BBPS transaction statuses do not agree.
+
+        5. DUPLICATE_TRANSACTION:
+           Duplicate payment records are identified.
+
+        6. SETTLEMENT_MISMATCH:
+           Transaction settlement information does not match.
+
+        7. PENDING_TRANSACTION:
+           Final payment status requires further investigation.
+
+        10. BBPS REFUND AND DISPUTE MANAGEMENT
+
+        Customers can raise complaints for issues such as:
+
+        1. Amount debited but bill payment not confirmed.
+        2. Duplicate bill payment.
+        3. Incorrect payment status.
+        4. Refund not received.
+        5. Payment made against an incorrect consumer number.
+
+        The bank investigates the transaction using transaction
+        reference details and follows the applicable dispute
+        resolution and refund process.
+
+        11. BBPS RECONCILIATION EXAMPLE
+
+        Bank transaction:
+
+        Transaction ID: BBPS123456
+        Amount: Rs. 2,500
+        Status: SUCCESS
+
+        BBPS transaction:
+
+        Transaction ID: BBPS123456
+        Amount: Rs. 2,500
+        Status: FAILED
+
+        Reconciliation result:
+
+        STATUS_MISMATCH
+
+        Reason:
+
+        Bank records show SUCCESS, whereas BBPS records
+        show FAILED.
+
+        The operations team must investigate the final payment
+        confirmation, biller response and applicable reversal details.
+
+        12. ADVANTAGES OF BBPS
+
+        1. Centralized bill payment ecosystem.
+        2. Interoperable bill payment services.
+        3. Multiple payment channels.
+        4. Convenient customer experience.
+        5. Standardized transaction processing.
+        6. Transaction tracking and payment confirmation.
+        7. Simplifies recurring bill payments.
+
+        13. SUMMARY
+
+        BBPS is an important digital bill payment infrastructure
+        in India.
+
+        It provides an integrated platform for customers to pay
+        different types of bills through participating institutions.
+
+        From a banking technology perspective, BBPS reconciliation
+        is important for matching payment transactions, verifying
+        settlement records, identifying mismatches and investigating
+        payment disputes.
+        """
+
     );
 
     // Search predefined answer using keyword
